@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林新哲 | 個人簡歷</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* 導覽列 */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* 區塊共用設定 */
+        section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* 個人資訊 Hero 區塊 */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+
+        .avatar {
+            width: 185px;
+            height: 185px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 4px solid var(--primary);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-info .subtitle {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero-info p {
+            color: var(--text-muted);
+            max-width: 500px;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* 技能展示區 (版本 A：進度條版) */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 5px;
+            transition: width 0.8s ease-in-out;
+        }
+
+        /* 經歷時間軸 */
+        .timeline {
+            position: relative;
+            max-width: 750px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            border-left: 3px solid var(--primary);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(6px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.45rem;
+            top: 1.7rem;
+            width: 14px;
+            height: 14px;
+            background: var(--primary);
+            border: 3px solid var(--bg-light);
+            border-radius: 50%;
+        }
+
+        .timeline-date {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: #eff6ff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        /* 專案作品集 (卡片式布局) */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px -5px rgba(0,0,0,0.12);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: #cbd5e1;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-role {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+        }
+
+        .project-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 頁尾 */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border-top: 1px solid #e2e8f0;
+            margin-top: 2rem;
+        }
+
+        /* 響應式設計 (手機版 < 600px) */
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+                padding-top: 3rem;
+            }
+
+            .contact-links {
+                justify-content: center;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav>
+        <a href="#" class="logo">林新哲 Lin Shin-Zhe</a>
+        <ul>
+            <li><a href="#about">關於我</a></li>
+            <li><a href="#skills">技能</a></li>
+            <li><a href="#experience">經歷</a></li>
+            <li><a href="#projects">作品集</a></li>
+        </ul>
+    </nav>
+
+    <!-- 個人資訊區塊 -->
+    <section id="about" class="hero">
+        <img src="1228.jpg" alt="林新哲個人照片" class="avatar">
+        <div class="hero-info">
+            <h1>林新哲</h1>
+            <div class="subtitle">輔仁大學 醫學資訊與創新應用學士學位學程 | 圍棋六段</div>
+            <p>具備邏輯分析、團隊領導與跨領域溝通能力。從國中圍棋賽場到大學醫學資訊領域，熱衷於將策略思維結合程式開發與資訊設計。</p>
+            <div class="contact-links">
+                <a href="mailto:linshin1014@gmail.com" class="btn">✉️ linshin1014@gmail.com</a>
+                <a href="https://github.com" target="_blank" class="btn btn-outline">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能展示區 (版本 A：進度條版) -->
+    <section id="skills">
+        <h2>專業技能</h2>
+        <div class="skills-container">
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span>策略分析與圍棋教學（六段）</span>
+                    <span>95%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span>團隊領導與活動規劃</span>
+                    <span>90%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span>HTML / CSS 網頁前端基礎</span>
+                    <span>80%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header">
+                    <span>文書處理與社群內容編輯</span>
+                    <span>85%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作／經歷時間軸 -->
+    <section id="experience">
+        <h2>成長與經歷時間軸</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-date">大一時期</span>
+                <div class="timeline-title">圍棋補習班 助教 / 講師（打工）</div>
+                <p>負責指導學童圍棋基礎布局、死活題演練與對局覆盤，培養耐心溝通與因材施教的教學能力。</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">高三時期</span>
+                <div class="timeline-title">連鎖便利商店 門市人員（打工）</div>
+                <p>負責收銀結帳、貨架陳列補貨、咖啡與熟食製作及顧客服務，訓練出高效率的多工處理與臨場應變能力。</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">高二時期</span>
+                <div class="timeline-title">卡漫社 文書幹部</div>
+                <p>統籌社團活動企劃書撰寫、會議紀錄整理與社刊文案編輯，強化行政協作與文字表達能力。</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">高一時期</span>
+                <div class="timeline-title">班長</div>
+                <p>擔任師生溝通橋樑，協調班級日常事務與大型校際競賽動員，建立良好的組織領導與危機處理能力。</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">國三時期</span>
+                <div class="timeline-title">圍棋比賽 六段組冠軍</div>
+                <p>在高壓競技環境中展現冷靜的局勢判斷與計算力，成功奪得六段組最高榮譽。</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">國二時期</span>
+                <div class="timeline-title">生物研究社 社長</div>
+                <p>帶領社員進行生態觀察與實驗專題，規劃社團課程與成果發表，累積團隊管理經驗。</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">國一時期</span>
+                <div class="timeline-title">班際籃球賽 冠軍</div>
+                <p>與隊友緊密配合執行戰術，展現高度團隊合作精神與運動家風範。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 專案作品集展示 -->
+    <section id="projects">
+        <h2>專案作品集</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=600&q=80" alt="圍棋死活題互動學習筆記" class="project-img">
+                <div class="project-content">
+                    <div class="project-title">圍棋死活題互動教學題庫</div>
+                    <div class="project-role">角色分工：獨立開發 / 題庫設計</div>
+                    <p class="project-desc">結合圍棋六段教學經驗與網頁設計，整理常見基礎死活與手筋題型，協助補習班初學者進行課後線上練習與覆盤。</p>
+                    <a href="#projects" class="project-link">查看專案詳情 →</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="校園微生態多樣性調查專題" class="project-img">
+                <div class="project-content">
+                    <div class="project-title">校園植物與昆蟲生態調查專題</div>
+                    <div class="project-role">角色分工：專題組長 / 數據彙整</div>
+                    <p class="project-desc">國二擔任生物研究社社長期間主導的觀察專題，記錄校園四季物種變化並製作圖文並茂的科展海報進行公開發表。</p>
+                    <a href="#projects" class="project-link">查看專案詳情 →</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" alt="卡漫社年度成果展數位手冊" class="project-img">
+                <div class="project-content">
+                    <div class="project-title">卡漫社年度聯合成果展數位手冊</div>
+                    <div class="project-role">角色分工：文案企劃 / 排版編輯</div>
+                    <p class="project-desc">高二擔任社團文書時負責整合社員插畫作品與角色設定集，規劃排版動線並製作線上版瀏覽手冊，提升展覽互動率。</p>
+                    <a href="#projects" class="project-link">查看專案詳情 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <p>© 2026 林新哲 (Lin Shin-Zhe). Built with HTML, CSS & GitHub Pages.</p>
+    </footer>
+
+</body>
+</html>
