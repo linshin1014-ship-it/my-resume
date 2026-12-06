@@ -166,28 +166,36 @@
             color: white;
         }
 
-        /* 技能展示區 (版本 A：進度條版) */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
+        /* 技能展示區 (版本 B：標籤雲版) */
+        .skills-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
             background: var(--card-bg);
-            padding: 2rem;
+            padding: 2.5rem;
             border-radius: 12px;
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
         }
 
-        .skill-item {
-            margin-bottom: 1rem;
-        }
-
-        .skill-header {
-            display: flex;
-            justify-content: space-between;
+        .skill-tag {
+            background: #eff6ff;
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            padding: 0.6rem 1.2rem;
+            border-radius: 999px;
             font-weight: 600;
-            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
         }
 
+        .skill-tag:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.08);
+        }
+
+        .skill-tag.large { font-size: 1.25rem; }
+        .skill-tag.medium { font-size: 1.05rem; }
         .progress-bar {
             width: 100%;
             height: 10px;
